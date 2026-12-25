@@ -1,0 +1,215 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Auth Container */
+.auth-container {
+  width: 100%;
+  max-width: 400px;
+  margin: 80px auto;
+  padding: 35px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.auth-container h2 {
+  text-align: center;
+  color: #2563eb;
+  margin-bottom: 25px;
+}
+
+.auth-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.auth-container input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font-size: 15px;
+  outline: none;
+}
+
+.auth-container input:focus {
+  border-color: #2563eb;
+}
+
+.auth-container button {
+  padding: 13px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.auth-container button:hover {
+  background: #1d4ed8;
+}
+
+.auth-container p {
+  text-align: center;
+  margin-top: 10px;
+  color: #dc2626;
+  font-size: 14px;
+}
+
+h1 {
+  color: #2563eb;
+  text-align: center;
+  margin-top: 100px;
+}
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #2563eb;
+  font-size: 20px;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+/* Reports Page */
+
+.reports-container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 25px;
+  background: #fff5f8;
+  border-radius: 15px;
+}
+
+.reports-container h1 {
+  text-align: center;
+  color: #db2777;
+}
+
+.report-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.report-card {
+  background: white;
+  padding: 20px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px #00000015;
+}
+
+.report-card h3 {
+  font-size: 15px;
+  color: #666;
+}
+
+.report-card h2 {
+  color: #db2777;
+}
+
+.reports-container table {
+  border-collapse: collapse;
+  background: white;
+  margin: 20px 0;
+}
+
+.reports-container th,
+.reports-container td {
+  padding: 12px;
+  text-align: center;
+  border: 1px solid #fbcfe8;
+}
+
+.reports-container th {
+  background: #fbcfe8;
+}
+
+.reports-container button {
+  background: #db2777;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.reports-container button:hover {
+  background: #be185d;
+}
+
+@media (max-width: 768px) {
+  .report-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .reports-container {
+    padding: 15px;
+  }
+}
+.report-filters {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.report-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: bold;
+}
+
+.report-filters input {
+  padding: 10px;
+  border: 1px solid #fbcfe8;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.glucose-status {
+  padding: 5px 12px;
+  border-radius: 15px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.glucose-status.low {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.glucose-status.normal {
+  background-color: #dcfce7;
+  color: #16a34a;
+}
+
+.glucose-status.high {
+  background-color: #ffedd5;
+  color: #ea580c;
+}
