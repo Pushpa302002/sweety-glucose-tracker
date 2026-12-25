@@ -2,80 +2,12 @@ const express = require("express");
 const pool = require("../config/db");
 const authMiddleware = require("../middleware/authMiddleware");
 
+const {
+  validateGlucose,
+  validateReading
+} = require("../utils/validation");
+
 const router = express.Router();
-
-const validSlots = [
-  "Morning fasting",
-  "After breakfast",
-  "After lunch",
-  "After dinner"
-];
-
-// Validate glucose value
-const validateGlucose = (value) => {
-  if (
-    value === undefined ||
-    value === null ||
-    value === "" ||
-    !Number.isInteger(Number(value)) ||
-    Number(value) < 40 ||
-    Number(value) > 600
-  ) {
-    return "Glucose value must be a whole number between 40 and 600";
-  }
-
-  return null;
-};
-
-// Validate date
-const validateDate = (date) => {
-  if (
-    typeof date !== "string" ||
-    !/^\d{4}-\d{2}-\d{2}$/.test(date)
-  ) {
-    return "Please enter a valid date";
-  }
-
-  const parsedDate = new Date(date);
-
-  if (
-    Number.isNaN(parsedDate.getTime()) ||
-    parsedDate.toISOString().slice(0, 10) !== date
-  ) {
-    return "Please enter a valid date";
-  }
-
-  // Current date in Indian Standard Time
-  const today = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Kolkata",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit"
-  }).format(new Date());
-
-  if (date > today) {
-    return "Future dates are not allowed";
-  }
-
-  return null;
-};
-
-// Validate all reading fields
-const validateReading = (
-  reading_date,
-  slot,
-  glucose_value
-) => {
-  const dateError = validateDate(reading_date);
-
-  if (dateError) return dateError;
-
-  if (!validSlots.includes(slot)) {
-    return "Please select a valid time slot";
-  }
-
-  return validateGlucose(glucose_value);
-};
 
 // Handle database errors
 const handleDatabaseError = (error, res, message) => {
@@ -83,8 +15,7 @@ const handleDatabaseError = (error, res, message) => {
 
   if (error.code === "23505") {
     return res.status(409).json({
-      message:
-        "A reading already exists for this date and slot"
+      message: "A reading already exists for this date and slot"
     });
   }
 
@@ -244,8 +175,7 @@ router.patch(
       const { id } = req.params;
       const { glucose_value } = req.body;
 
-      const validationError =
-        validateGlucose(glucose_value);
+      const validationError = validateGlucose(glucose_value);
 
       if (validationError) {
         return res.status(400).json({
